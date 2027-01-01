@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풀숲의 왕 — 사마귀 대 백 명</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 9l12 18L28 9z' fill='%2388ab48'/><circle cx='7' cy='10' r='5' fill='%23cfe08a'/><circle cx='25' cy='10' r='5' fill='%23cfe08a'/></svg>">
+<link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body><canvas id="c"></canvas>
+<div id="hud" class="off"><div class="me"><canvas id="face" width="132" height="132"></canvas><div class="bars"><b>넓은배사마귀</b><div class="bar hp"><i class="lag"></i><i class="v"></i></div><div class="bar rage"><i class="v"></i><u></u></div><div class="bar sta"><i class="v"></i></div></div></div>
+<div class="left"><span>남은 사람</span><strong id="n">100</strong></div><div id="chain"></div><div id="tip"></div><div id="hurt"></div><div id="fps"></div></div>
+<section id="title"><div class="in"><h1>풀숲의 왕</h1><p>사마귀 한 마리, 사람 백 명.</p><button id="go">시작하기</button><dl id="keys"></dl><small id="load">숲을 기르는 중…</small></div></section>
+<section id="pause" class="off"><div class="in"><h2>잠시 멈춤</h2><button id="res">계속하기</button><button id="re2" class="g">처음부터 다시</button><dl id="keys2"></dl></div></section>
+<section id="over" class="off"><div class="in"><h2 id="ot"></h2><p id="os"></p><button id="re">다시 싸우기</button></div></section>
+<script>/* 파일을 못 읽으면 두 번까지 다시 불러오고, 그래도 안 되면 알려 준다 */
+function retryLoad(e){let n=0;try{n=+sessionStorage.getItem('retry')||0;if(n<2)sessionStorage.setItem('retry',n+1)}catch{n=9}if(n<2)setTimeout(()=>location.reload(),400);else{try{sessionStorage.removeItem('retry')}catch{}document.getElementById('load').textContent='게임 파일을 읽지 못했습니다. 게임 창을 닫고 다시 실행해 주세요.'+(e&&e.message?' ('+e.message+')':'')}}</script>
+<script type="module" src="src/main.js" onerror="retryLoad()"></script></body></html>
